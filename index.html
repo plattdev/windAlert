@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time wind alert map for Spain using official AEMET OpenData weather stations.">
+    <title>Wind Alert System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol/ol.css" type="text/css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Wind Weather Alert System</h1>
+    </header>
+
+    <main class="app-main">
+        <section class="map-section" aria-label="Interactive wind monitoring map">
+            <div id="map" class="map"></div>
+        </section>
+
+        <aside id="legend" class="map-legend" aria-labelledby="legend-title">
+            <h2 id="legend-title" class="panel-title">Wind Speed (AEMET)</h2>
+            <ul class="legend-list">
+                <li><span class="legend-color legend-color--no-data" aria-hidden="true"></span> No data</li>
+                <li><span class="legend-color legend-color--safe" aria-hidden="true"></span> &lt; 50 km/h</li>
+                <li><span class="legend-color legend-color--yellow" aria-hidden="true"></span> &ge; 50 km/h</li>
+                <li><span class="legend-color legend-color--orange" aria-hidden="true"></span> &ge; 60 km/h</li>
+                <li><span class="legend-color legend-color--red" aria-hidden="true"></span> &ge; 90 km/h</li>
+            </ul>
+        </aside>
+
+        <aside id="alert-panel" class="alert-panel" aria-labelledby="alert-panel-title">
+            <h2 id="alert-panel-title" class="panel-title">Weather Alerts</h2>
+            <div class="panel-actions">
+                <button id="draw-btn" class="draw-btn" type="button">Draw zone</button>
+                <button id="refresh-btn" class="refresh-btn" type="button">Refresh</button>
+            </div>
+            <p id="alert-status" class="alert-status" role="status" aria-live="polite"></p>
+            <p id="last-updated" class="last-updated"></p>
+            <p id="zone-status" class="zone-status"></p>
+            <p id="alert-warning" class="alert-warning" style="display:none;" role="alert">
+                Potential alert condition. Please review the data.
+            </p>
+            <footer class="data-source">
+                Source: AEMET OpenData
+            </footer>
+        </aside>
+
+        <div id="popup" class="ol-popup" role="dialog" aria-modal="false" aria-label="Station wind details">
+            <button type="button" id="popup-closer" class="ol-popup-closer" aria-label="Close popup"></button>
+            <div id="popup-content"></div>
+        </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
